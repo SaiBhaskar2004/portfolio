@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siva Sai Bhaskar Sarva — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --moss:   #2d5a3d;
+    --fern:   #4a7c5e;
+    --sage:   #7aab8a;
+    --mist:   #b8d4c0;
+    --dew:    #e8f2ec;
+    --cream:  #f5f0e8;
+    --bark:   #3d2b1f;
+    --amber:  #c8882a;
+    --stone:  #8a9e8e;
+    --white:  #fafdf8;
+    --ink:    #1c2a1e;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(250,253,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--mist);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--forest);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--stone);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--forest); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 8rem 6rem 4rem;
+    position: relative; overflow: hidden;
+    background: var(--white);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -10%; top: -10%; width: 65%; height: 120%;
+    background: var(--dew);
+    border-radius: 40% 0 0 60%;
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--dew); border: 1px solid var(--mist);
+    color: var(--moss); font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--fern); border-radius: 50%;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1; color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em { font-style: italic; color: var(--fern); }
+  .hero-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem; font-weight: 300;
+    color: var(--stone); letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-role span { color: var(--amber); }
+  .hero-summary {
+    font-size: 1rem; line-height: 1.75; color: #3d5040;
+    max-width: 480px; margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--forest); color: var(--white);
+    padding: 0.75rem 1.75rem; border-radius: 0.4rem;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--moss); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--fern); color: var(--fern);
+    padding: 0.75rem 1.75rem; border-radius: 0.4rem;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--dew); }
+
+  .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; }
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    width: 320px;
+    box-shadow: 0 20px 60px rgba(26,58,42,0.08);
+  }
+  .hero-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--moss), var(--fern));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .hero-card h3 {
+    font-size: 1.05rem; font-weight: 600; color: var(--forest);
+    margin-bottom: 0.2rem;
+  }
+  .hero-card p { font-size: 0.8rem; color: var(--stone); margin-bottom: 1.5rem; }
+  .stat-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+  .stat { flex: 1; text-align: center; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--forest); }
+  .stat-lbl { font-size: 0.68rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.06em; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    background: var(--dew); color: var(--moss);
+    font-size: 0.7rem; font-weight: 500;
+    padding: 0.25rem 0.6rem; border-radius: 1rem;
+    border: 1px solid var(--mist);
+  }
+  .tag.amber { background: #fef3e2; color: #9a6316; border-color: #f0c97a; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; font-weight: 500;
+    color: var(--stone); letter-spacing: 0.14em;
+    text-transform: uppercase; margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::before {
+    content: ''; display: inline-block;
+    width: 24px; height: 1.5px; background: var(--sage);
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--forest); line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--stone);
+    font-weight: 300; max-width: 560px;
+    margin-bottom: 3rem; line-height: 1.7;
+  }
+
+  /* ── DUAL TRACK ── */
+  .dual-track { background: var(--cream); }
+  .track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .track-card {
+    background: var(--white); border-radius: 1rem;
+    border: 1px solid var(--mist); padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .track-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+  }
+  .track-card.cyber::before { background: linear-gradient(90deg, var(--forest), var(--sage)); }
+  .track-card.sde::before { background: linear-gradient(90deg, var(--amber), #e8c060); }
+  .track-icon {
+    width: 48px; height: 48px; border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .track-icon.cyber { background: var(--dew); }
+  .track-icon.sde { background: #fef3e2; }
+  .track-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--forest); margin-bottom: 0.5rem;
+  }
+  .track-card p { font-size: 0.88rem; color: var(--stone); line-height: 1.7; margin-bottom: 1.5rem; }
+  .track-skills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-pill {
+    font-size: 0.72rem; font-weight: 500;
+    padding: 0.3rem 0.7rem; border-radius: 1rem;
+  }
+  .skill-pill.green { background: var(--dew); color: var(--moss); border: 1px solid var(--mist); }
+  .skill-pill.gold { background: #fef3e2; color: #9a6316; border: 1px solid #f0c97a; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--mist);
+    border-radius: 1rem; padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(26,58,42,0.08);
+  }
+  .skill-card-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+  .skill-card h4 {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--forest); margin-bottom: 0.6rem;
+    letter-spacing: 0.02em;
+  }
+  .skill-bar-wrap { margin-bottom: 0.5rem; }
+  .skill-name-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem; color: var(--stone); margin-bottom: 0.25rem;
+  }
+  .skill-bar {
+    height: 4px; background: var(--dew);
+    border-radius: 2px; overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--fern), var(--sage));
+    transition: width 1s ease;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-bg { background: var(--forest); }
+  .projects-bg .section-label { color: var(--sage); }
+  .projects-bg .section-label::before { background: var(--sage); }
+  .projects-bg .section-title { color: var(--white); }
+  .projects-bg .section-sub { color: var(--mist); }
+  .projects-filter {
+    display: flex; gap: 0.6rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-size: 0.75rem; font-weight: 500;
+    padding: 0.4rem 1rem; border-radius: 2rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--mist); background: transparent;
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.04em;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--sage); color: var(--forest); border-color: var(--sage);
+  }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .project-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 1rem; padding: 1.75rem;
+    transition: all 0.25s; cursor: default;
+  }
+  .project-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+  }
+  .project-type {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+    display: inline-block; padding: 0.2rem 0.6rem;
+    border-radius: 0.3rem;
+  }
+  .project-type.cyber { background: rgba(122,171,138,0.2); color: var(--sage); }
+  .project-type.sde   { background: rgba(200,136,42,0.2); color: #d4a055; }
+  .project-type.both  { background: rgba(184,212,192,0.15); color: var(--mist); }
+  .project-card h3 {
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.6rem; line-height: 1.35;
+  }
+  .project-card p {
+    font-size: 0.8rem; color: var(--mist);
+    line-height: 1.65; margin-bottom: 1rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .p-tag {
+    font-size: 0.65rem; padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    background: rgba(255,255,255,0.08); color: var(--stone);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { background: var(--cream); }
+  .tl-wrap { max-width: 680px; }
+  .tl-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+  .tl-item::before {
+    content: ''; position: absolute;
+    left: 19px; top: 40px; bottom: -2.5rem;
+    width: 1px; background: var(--mist);
+  }
+  .tl-item:last-child::before { display: none; }
+  .tl-dot {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 50%; border: 2px solid var(--fern);
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; z-index: 1;
+  }
+  .tl-content {}
+  .tl-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--stone);
+    letter-spacing: 0.06em; margin-bottom: 0.3rem;
+  }
+  .tl-title {
+    font-size: 1rem; font-weight: 600;
+    color: var(--forest); margin-bottom: 0.15rem;
+  }
+  .tl-org { font-size: 0.82rem; color: var(--fern); margin-bottom: 0.5rem; }
+  .tl-desc { font-size: 0.83rem; color: var(--stone); line-height: 1.7; }
+
+  /* ── CERTS ── */
+  .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .cert-card {
+    background: var(--white); border: 1px solid var(--mist);
+    border-radius: 0.75rem; padding: 1.25rem;
+    display: flex; gap: 0.85rem; align-items: flex-start;
+  }
+  .cert-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 0.5rem; background: var(--dew);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .cert-card h4 { font-size: 0.82rem; font-weight: 600; color: var(--forest); margin-bottom: 0.15rem; line-height: 1.3; }
+  .cert-card span { font-size: 0.72rem; color: var(--stone); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--forest); text-align: center; padding: 6rem;
+  }
+  .contact-section .section-label { justify-content: center; color: var(--sage); }
+  .contact-section .section-label::before { background: var(--sage); }
+  .contact-section .section-title { color: var(--white); margin-bottom: 1rem; }
+  .contact-section p { color: var(--mist); font-size: 1rem; margin-bottom: 2.5rem; font-weight: 300; }
+  .contact-links { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--mist); font-size: 0.85rem; font-weight: 400;
+    padding: 0.7rem 1.4rem; border-radius: 0.5rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+
+  /* ── ECO LEAF ── */
+  .eco-badge {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200;
+    background: var(--dew); border: 1px solid var(--mist);
+    border-radius: 2rem; padding: 0.45rem 0.9rem;
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.7rem; font-weight: 500; color: var(--moss);
+    box-shadow: 0 4px 16px rgba(26,58,42,0.12);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--forest); border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center; padding: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--stone);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 3rem; }
+    .hero::before { display: none; }
+    .hero-visual { margin-top: 2rem; }
+    section { padding: 4rem 2rem; }
+    .track-grid, .projects-grid, .skills-grid, .certs-grid { grid-template-columns: 1fr; }
+    .contact-section { padding: 4rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">S. Sai Bhaskar</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#timeline">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ECO BADGE -->
+<div class="eco-badge">🌿 Eco Friendly Portfolio</div>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-text reveal">
+    <div class="hero-badge">Available for Opportunities 2026</div>
+    <h1 class="hero-name">Siva Sai<br><em>Bhaskar</em> Sarva</h1>
+    <p class="hero-role">Cybersecurity Engineer &nbsp;<span>//</span>&nbsp; Software Developer</p>
+    <p class="hero-summary">
+      Computer Science graduate specializing in Cyber Security with a dual skill set spanning
+      secure software engineering and cloud-native development. Building systems that are
+      fast, secure, and future-proof — from post-quantum biometric auth to AI-powered cloud apps.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:sivasaibhaskarsarva@gmail.com" class="btn-primary">Get In Touch</a>
+      <a href="https://github.com/SaiBhaskar2004" class="btn-outline" target="_blank">View GitHub</a>
+    </div>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="hero-card">
+      <div class="hero-avatar">SB</div>
+      <h3>Siva Sai Bhaskar Sarva</h3>
+      <p>B.Tech CSE (Cyber Security) · GPA 8.76</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">8+</div>
+          <div class="stat-lbl">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-lbl">Certs</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-lbl">Tracks</div>
+        </div>
+      </div>
+      <div class="tag-cloud">
+        <span class="tag">Python</span>
+        <span class="tag">Cloud Security</span>
+        <span class="tag">GCP</span>
+        <span class="tag amber">Java</span>
+        <span class="tag">Post-Quantum</span>
+        <span class="tag amber">REST APIs</span>
+        <span class="tag">SOC</span>
+        <span class="tag">Pentesting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DUAL TRACK -->
+<section class="dual-track reveal" id="tracks">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title">Dual-Track Skill Set</h2>
+  <p class="section-sub">Combining deep security knowledge with practical software engineering — ready for both Cybersecurity and SDE roles.</p>
+  <div class="track-grid">
+    <div class="track-card cyber">
+      <div class="track-icon cyber">🛡️</div>
+      <h3>Cybersecurity Track</h3>
+      <p>Threat analysis, SOC operations, penetration testing, cloud security, cryptography, and post-quantum defence mechanisms. Built real tools like port scanners, biometric auth systems, and phishing awareness platforms.</p>
+      <div class="track-skills">
+        <span class="skill-pill green">OWASP Top 10</span>
+        <span class="skill-pill green">Nmap</span>
+        <span class="skill-pill green">Kali Linux</span>
+        <span class="skill-pill green">CEH</span>
+        <span class="skill-pill green">Threat Detection</span>
+        <span class="skill-pill green">Post-Quantum Crypto</span>
+        <span class="skill-pill green">SOC L1</span>
+        <span class="skill-pill green">IAM</span>
+      </div>
+    </div>
+    <div class="track-card sde">
+      <div class="track-icon sde">⚙️</div>
+      <h3>Software Development Track</h3>
+      <p>Cloud-native application development on GCP, serverless backends on AWS, REST API design, CLI tool engineering, OOP in Java and Python, and AI-powered GenAI deployment using Vertex AI and Gemini.</p>
+      <div class="track-skills">
+        <span class="skill-pill gold">Python</span>
+        <span class="skill-pill gold">Java</span>
+        <span class="skill-pill gold">GCP / Vertex AI</span>
+        <span class="skill-pill gold">AWS Lambda</span>
+        <span class="skill-pill gold">REST APIs</span>
+        <span class="skill-pill gold">Gemini LLMs</span>
+        <span class="skill-pill gold">Git</span>
+        <span class="skill-pill gold">DynamoDB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+  <div class="section-label">Technical Depth</div>
+  <h2 class="section-title">Skills & Proficiency</h2>
+  <p class="section-sub">A snapshot of core competencies across languages, tools, cloud platforms, and security domains.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">🐍</div>
+      <h4>Languages</h4>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Python</span><span>90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Java</span><span>78%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Bash Script</span><span>72%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">☁️</div>
+      <h4>Cloud Platforms</h4>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>GCP / Vertex AI</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>AWS (IoT, Lambda)</span><span>76%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:76%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Cloud Run / GKE</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔒</div>
+      <h4>Security Tools</h4>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Kali Linux / Nmap</span><span>82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Threat Analysis</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Cryptography</span><span>75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🤖</div>
+      <h4>AI & GenAI</h4>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Gemini / LLMs</span><span>83%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Vertex AI</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Responsible AI</span><span>78%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🗄️</div>
+      <h4>Databases & APIs</h4>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>MySQL / PostgreSQL</span><span>77%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:77%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>DynamoDB</span><span>74%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:74%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>REST APIs / Postman</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🧰</div>
+      <h4>Dev Tools</h4>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Git / GitHub</span><span>86%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:86%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Linux / CLI</span><span>84%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:84%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name-row"><span>Red Hat / RH134</span><span>72%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-bg reveal" id="projects">
+  <div class="section-label">Work</div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-sub">Eight projects spanning biometric security, cloud IoT, AI deployment, and full-stack development.</p>
+  <div class="projects-filter">
+    <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
+    <button class="filter-btn" onclick="filterProjects('cyber', this)">Cybersecurity</button>
+    <button class="filter-btn" onclick="filterProjects('sde', this)">Software Dev</button>
+    <button class="filter-btn" onclick="filterProjects('both', this)">Dual Track</button>
+  </div>
+  <div class="projects-grid" id="projects-grid">
+    <div class="project-card" data-type="cyber">
+      <span class="project-type cyber">Cybersecurity</span>
+      <h3>FIngerTrust — Homomorphic Biometric Auth</h3>
+      <p>Privacy-preserving fingerprint authentication using LWE-based homomorphic encryption. Biometric matching on encrypted data with threshold access control and post-quantum compliance.</p>
+      <div class="project-tags">
+        <span class="p-tag">Python</span><span class="p-tag">LWE</span><span class="p-tag">Post-Quantum</span><span class="p-tag">Cloud Security</span>
+      </div>
+    </div>
+    <div class="project-card" data-type="both">
+      <span class="project-type both">Dual Track</span>
+      <h3>Smart Traffic Control — AWS IoT</h3>
+      <p>Event-driven IoT backend on AWS detecting real-time traffic anomalies via MQTT, Lambda, and DynamoDB with full OWASP-compliant API security.</p>
+      <div class="project-tags">
+        <span class="p-tag">AWS IoT Core</span><span class="p-tag">Lambda</span><span class="p-tag">DynamoDB</span><span class="p-tag">MQTT</span>
+      </div>
+    </div>
+    <div class="project-card" data-type="both">
+      <span class="project-type both">Dual Track</span>
+      <h3>Secure Task Manager — OTP Auth</h3>
+      <p>Full-featured CLI task manager with multi-step OTP authentication, CRUD operations, and identity verification — demonstrating applied IAM principles.</p>
+      <div class="project-tags">
+        <span class="p-tag">Python</span><span class="p-tag">OTP</span><span class="p-tag">IAM</span><span class="p-tag">Git</span>
+      </div>
+    </div>
+    <div class="project-card" data-type="cyber">
+      <span class="project-type cyber">Cybersecurity</span>
+      <h3>Python Port Scanner — Nmap Integration</h3>
+      <p>Security reconnaissance tool identifying open ports and attack surfaces using Python + Nmap. Regex-based output parsing for structured vulnerability reporting.</p>
+      <div class="project-tags">
+        <span class="p-tag">Python</span><span class="p-tag">Nmap</span><span class="p-tag">Pentesting</span><span class="p-tag">Linux</span>
+      </div>
+    </div>
+    <div class="project-card" data-type="cyber">
+      <span class="project-type cyber">Cybersecurity</span>
+      <h3>Password Strength Checker</h3>
+      <p>Real-time CLI password analyzer computing entropy and character composition with a scoring algorithm — reusable module for auth systems and SOC training.</p>
+      <div class="project-tags">
+        <span class="p-tag">Python</span><span class="p-tag">Entropy</span><span class="p-tag">Security Hygiene</span>
+      </div>
+    </div>
+    <div class="project-card" data-type="cyber">
+      <span class="project-type cyber">Cybersecurity</span>
+      <h3>Phishing Awareness Webpage</h3>
+      <p>Responsive educational web app demonstrating phishing tactics, social engineering, and safe browsing — applicable to security consulting and awareness campaigns.</p>
+      <div class="project-tags">
+        <span class="p-tag">HTML/CSS/JS</span><span class="p-tag">Social Engineering</span><span class="p-tag">Web Security</span>
+      </div>
+    </div>
+    <div class="project-card" data-type="sde">
+      <span class="project-type sde">Software Dev</span>
+      <h3>Currency Converter System</h3>
+      <p>Multi-currency Java CLI app using OOP principles, nested switch-case rate logic, and structured input validation — foundation for fintech system design.</p>
+      <div class="project-tags">
+        <span class="p-tag">Java</span><span class="p-tag">OOP</span><span class="p-tag">CLI</span>
+      </div>
+    </div>
+    <div class="project-card" data-type="sde">
+      <span class="project-type sde">Software Dev</span>
+      <h3>Student Grade Calculator</h3>
+      <p>Java CLI application computing multi-subject grades using conditional logic and grading tiers, simulating rule-based access control decision flows.</p>
+      <div class="project-tags">
+        <span class="p-tag">Java</span><span class="p-tag">Logic Design</span><span class="p-tag">Input Validation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline reveal" id="timeline">
+  <div class="section-label">Journey</div>
+  <h2 class="section-title">Experience & Education</h2>
+  <p class="section-sub">From academic foundations to real-world cloud deployments.</p>
+  <div class="tl-wrap">
+    <div class="tl-item">
+      <div class="tl-dot">💼</div>
+      <div class="tl-content">
+        <div class="tl-date">DEC 2025 — APRIL 2026</div>
+        <div class="tl-title">Cloud Generative AI Intern</div>
+        <div class="tl-org">Google & Smart Bridge-APSCHE</div>
+        <div class="tl-desc">Built and deployed Gemini-powered GenAI applications on GCP using Vertex AI, Python SDKs, and Cloud Run. Designed IAM-secure, cloud-native architectures on GKE with VPC networking and Responsible AI practices.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🎓</div>
+      <div class="tl-content">
+        <div class="tl-date">2022 — 2026</div>
+        <div class="tl-title">B.Tech — CSE (Cyber Security)</div>
+        <div class="tl-org">Godavari Institute of Engineering and Technology · GPA: 8.76</div>
+        <div class="tl-desc">Core coursework in network security, cryptography, cloud computing, OS, data structures, and algorithms. Built 8+ security and software projects spanning Python, Java, AWS, and GCP.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">📜</div>
+      <div class="tl-content">
+        <div class="tl-date">2024</div>
+        <div class="tl-title">AI-Powered Web Pentest Certification</div>
+        <div class="tl-org">IIT Madras & Techobytes Technologies</div>
+        <div class="tl-desc">Completed certification covering AI-assisted penetration testing techniques and web vulnerability analysis.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🏢</div>
+      <div class="tl-content">
+        <div class="tl-date">2024</div>
+        <div class="tl-title">Cybersecurity Job Simulations</div>
+        <div class="tl-org">TATA & MasterCard</div>
+        <div class="tl-desc">Completed industry-grade cybersecurity job simulations from TATA and MasterCard, gaining exposure to real-world SOC workflows, threat analysis, and consulting scenarios.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🏫</div>
+      <div class="tl-content">
+        <div class="tl-date">2020 — 2022</div>
+        <div class="tl-title">Intermediate — MPC</div>
+        <div class="tl-org">Sri Suguna Junior College · GPA: 7.92</div>
+        <div class="tl-desc">Mathematics, Physics, and Chemistry foundation laying the analytical groundwork for engineering studies.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="reveal">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title">Certifications</h2>
+  <p class="section-sub">Verified industry credentials spanning ethical hacking, cloud, programming, and API development.</p>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🛡️</div>
+      <div>
+        <h4>Certified Ethical Hacker (CEH)</h4>
+        <span>Cisco Verified</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💻</div>
+      <div>
+        <h4>IT Specialist — Software Development</h4>
+        <span>Certiport</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div>
+        <h4>Python Essentials 1 & 2</h4>
+        <span>Cisco & OpenEDG Python Institute</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📬</div>
+      <div>
+        <h4>Postman API Fundamentals Expert</h4>
+        <span>Postman / Badgr</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🖥️</div>
+      <div>
+        <h4>Red Hat System Administration II</h4>
+        <span>Red Hat — RH134</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔐</div>
+      <div>
+        <h4>Introduction to Cybersecurity</h4>
+        <span>Cisco</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section reveal" id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2 class="section-title">Open to Opportunities</h2>
+  <p>Available for SDE-1, Graduate Trainee, Cybersecurity Analyst, SOC L1, Pentester, and Consulting roles.</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:sivasaibhaskarsarva@gmail.com">✉️ Email</a>
+    <a class="contact-link" href="https://www.linkedin.com/in/siva-sai-bhaskar-sarva-a8076527b/" target="_blank">🔗 LinkedIn</a>
+    <a class="contact-link" href="https://github.com/SaiBhaskar2004" target="_blank">🐙 GitHub</a>
+  </div>
+</section>
+
+<footer>
+  Siva Sai Bhaskar Sarva &nbsp;·&nbsp; Rajamahendravaram, Andhra Pradesh &nbsp;·&nbsp; 🌿 Eco Friendly Portfolio
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  function filterProjects(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.project-card').forEach(card => {
+      const t = card.dataset.type;
+      card.style.display = (type === 'all' || t === type) ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
